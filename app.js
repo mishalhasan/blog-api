@@ -4,7 +4,9 @@ const app = express();
 
 //Env Setup
 require("dotenv").config();
-const PORT = process.env.SERVER_PORT;
+const PORT = process.env.SERVER_PORT || 3000;
+
+console.log("Starting Blog Post API...");
 
 //Built-in express JSON parsing middleware
 app.use(express.json());
@@ -17,13 +19,13 @@ app.use((req, res, next) => {
 });
 
 //Route setup
-const userRoutes = require("./routes/users");
-const postRoutes = require("./routes/posts");
+const usersRoutes = require("./routes/users");
+const postsRoutes = require("./routes/posts");
 const healthRoute = require("./routes/health");
 const apiDocs = require("./apiDocs");
 
-app.use("/api/users", userRoutes);
-app.use("/api/posts", postRoutes);
+app.use("/api/users", usersRoutes);
+app.use("/api/posts", postsRoutes);
 app.use("/health", healthRoute);
 
 //Response for API Documentation
@@ -65,4 +67,7 @@ app.use((req, res) => {
 const errorHandler = require("./middleware/errorHandler.js");
 app.use(errorHandler);
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+  console.log(`\nAPI Documentation: http://localhost:${PORT}/`);
+});
