@@ -55,7 +55,7 @@ blog-api-project/
 1. **Clone the repository**
 
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/mishalhasan/blog-api
    cd blog-api-project
    ```
 
